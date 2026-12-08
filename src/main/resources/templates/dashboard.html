@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hotel Booking System - Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        header {
+            background-color: #1f3b5b;
+            color: white;
+            padding: 30px 40px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #dce6f0;
+        }
+
+        .role-label {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 12px;
+            background-color: #315879;
+            color: white;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-button {
+            padding: 10px 18px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background-color: #b02a37;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #1f3b5b;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 9px;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            color: #1f3b5b;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+            min-height: 45px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #1f3b5b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .card a:hover {
+            background-color: #315879;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 25px 20px;
+            }
+
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="header-content">
+
+        <div>
+            <h1>HOTEL BOOKING SYSTEM</h1>
+            <p>Hotel Management Dashboard</p>
+
+            <span class="role-label"
+                  th:text="${'ROLE: ' + roleName}">
+                ROLE
+            </span>
+        </div>
+
+        <form class="logout-form"
+              th:action="@{/logout}"
+              method="post">
+
+            <button type="submit" class="logout-button">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- Customer welcome -->
+    <section class="welcome" th:if="${isCustomer}">
+
+        <h2>Welcome to Your Account</h2>
+
+        <p>
+            View available rooms, manage your bookings
+            and review your payment transactions.
+        </p>
+
+    </section>
+
+    <!-- Manager welcome -->
+    <section class="welcome" th:if="${isManager}">
+
+        <h2>Welcome to the Management System</h2>
+
+        <p>
+            Manage hotel rooms, customers, bookings
+            and payment transactions.
+        </p>
+
+    </section>
+
+    <!-- Admin welcome -->
+    <section class="welcome" th:if="${isAdmin}">
+
+        <h2>Welcome to the Administration System</h2>
+
+        <p>
+            Manage hotel operations and oversee
+            the system's business activities.
+        </p>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <!-- CUSTOMER DASHBOARD -->
+
+        <div class="card" th:if="${isCustomer}">
+
+            <h3>Available Rooms</h3>
+
+            <p>
+                Browse available hotel rooms and
+                view room information.
+            </p>
+
+            <a th:href="@{/rooms}">
+                View Rooms
+            </a>
+
+        </div>
+
+        <div class="card" th:if="${isCustomer}">
+
+            <h3>My Profile</h3>
+
+            <p>
+                View your personal customer information
+                linked to your account.
+            </p>
+
+            <a th:href="@{/customers}">
+                View My Profile
+            </a>
+
+        </div>
+
+        <div class="card" th:if="${isCustomer}">
+
+            <h3>My Bookings</h3>
+
+            <p>
+                Create reservations and track
+                your own booking information.
+            </p>
+
+            <a th:href="@{/bookings}">
+                View My Bookings
+            </a>
+
+        </div>
+
+        <div class="card" th:if="${isCustomer}">
+
+            <h3>My Payments</h3>
+
+            <p>
+                Review your payment and refund
+                transaction history.
+            </p>
+
+            <a th:href="@{/payments}">
+                View My Payments
+            </a>
+
+        </div>
+
+        <!-- MANAGER AND ADMIN DASHBOARD -->
+
+        <div class="card" th:if="${!isCustomer}">
+
+            <h3>Room Management</h3>
+
+            <p>
+                View and manage hotel room information.
+            </p>
+
+            <a th:href="@{/rooms}">
+                Manage Rooms
+            </a>
+
+        </div>
+
+        <div class="card" th:if="${!isCustomer}">
+
+            <h3>Customer Management</h3>
+
+            <p>
+                View and manage customer information.
+            </p>
+
+            <a th:href="@{/customers}">
+                Manage Customers
+            </a>
+
+        </div>
+
+        <div class="card" th:if="${!isCustomer}">
+
+            <h3>Booking Management</h3>
+
+            <p>
+                Create, track and manage hotel reservations.
+            </p>
+
+            <a th:href="@{/bookings}">
+                Manage Bookings
+            </a>
+
+        </div>
+
+        <div class="card" th:if="${!isCustomer}">
+
+            <h3>Payment Management</h3>
+
+            <p>
+                View transactions, process payments
+                and manage refunds.
+            </p>
+
+            <a th:href="@{/payments}">
+                Manage Payments
+            </a>
+
+        </div>
+
+        <!-- ADMIN ONLY: User Account Management -->
+
+        <div class="card" th:if="${isAdmin}">
+
+            <h3>User Account Management</h3>
+
+            <p>
+                Manage user accounts, assign roles,
+                enable or disable accounts and delete users.
+            </p>
+
+            <a th:href="@{/admin/users}">
+                Manage User Accounts
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Hotel Booking System - Project Management Application
+</footer>
+
+</body>
+</html>

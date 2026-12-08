@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Booking - Hotel Booking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3b5b;
+        }
+
+        form {
+            max-width: 550px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 11px 20px;
+            background-color: #1f3b5b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        a {
+            margin-left: 12px;
+            color: #1f3b5b;
+        }
+
+        .error-message {
+            background-color: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5b5b5;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+        }
+
+        .info-message {
+            background-color: #e8f1fb;
+            color: #1f3b5b;
+            border: 1px solid #c5d8ed;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Create New Booking</h1>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <form th:action="@{/bookings}" method="post">
+
+        <!-- Customer selection: MANAGER and ADMIN only -->
+        <div th:if="${!isCustomer}">
+
+            <label for="customerId">Customer</label>
+
+            <select id="customerId" name="customerId" required>
+
+                <option value="">-- Select Customer --</option>
+
+                <option th:each="customer : ${customers}"
+                        th:value="${customer.id}"
+                        th:text="${customer.fullName + ' - ' + customer.email}">
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- CUSTOMER automatically uses their own profile -->
+        <div th:if="${isCustomer}"
+             class="info-message">
+
+            This booking will automatically be linked
+            to your customer account.
+
+        </div>
+
+        <label for="roomId">Room</label>
+
+        <select id="roomId" name="roomId" required>
+
+            <option value="">-- Select Room --</option>
+
+            <option th:each="room : ${rooms}"
+                    th:value="${room.id}"
+                    th:text="${room.roomNumber + ' - ' + room.roomType
+                    + ' - ' + room.pricePerNight + ' VND/night'}">
+            </option>
+
+        </select>
+
+        <label for="checkInDate">Check-in Date</label>
+
+        <input type="date"
+               id="checkInDate"
+               name="checkInDate"
+               required>
+
+        <label for="checkOutDate">Check-out Date</label>
+
+        <input type="date"
+               id="checkOutDate"
+               name="checkOutDate"
+               required>
+
+        <button type="submit">Create Booking</button>
+
+        <a th:href="@{/bookings}">Cancel</a>
+
+    </form>
+
+</body>
+</html>

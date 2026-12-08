@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Management - Hotel Booking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3b5b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1f3b5b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f5f8;
+        }
+
+        .empty-message {
+            margin-top: 20px;
+            color: #777;
+        }
+
+        button, .action-link {
+            display: inline-block;
+            padding: 9px 14px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        button:hover, .action-link:hover {
+            opacity: 0.85;
+        }
+
+        .add-button {
+            background-color: #198754;
+            padding: 10px 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .confirm-button {
+            background-color: #198754;
+        }
+
+        .refund-button {
+            background-color: #0d6efd;
+        }
+
+        .action-form {
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .no-action {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            color: #237a35;
+            border: 1px solid #b7dfbd;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .error-message {
+            background-color: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5b5b5;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .transaction-type {
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Hotel Payment Management</h1>
+    <p>Payment and Refund Transaction List</p>
+
+    <p>
+        <a class="add-button" th:href="@{/payments/new}">
+            + Create New Payment
+        </a>
+    </p>
+
+    <div class="success-message"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <p class="empty-message"
+       th:if="${#lists.isEmpty(payments)}">
+        No transactions found.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(payments)}">
+
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Booking ID</th>
+                <th>Transaction Type</th>
+                <th>Original Payment ID</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Status</th>
+                <th>Transaction Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="payment : ${payments}">
+
+                <td th:text="${payment.id}"></td>
+
+                <td th:text="${payment.booking.id}"></td>
+
+                <td class="transaction-type"
+                    th:text="${payment.transactionType}">
+                </td>
+
+                <td th:text="${payment.originalPayment != null
+                    ? payment.originalPayment.id : '-'}">
+                </td>
+
+                <td th:text="${payment.amount}"></td>
+
+                <td th:text="${payment.paymentMethod}"></td>
+
+                <td th:text="${payment.paymentStatus}"></td>
+
+                <td th:text="${payment.paymentDate != null
+                    ? payment.paymentDate : '-'}">
+                </td>
+
+                <td>
+
+                    <!-- Confirm Payment or Refund: Manager and Admin only -->
+                    <form class="action-form"
+                          th:if="${!isCustomer
+                               and payment.paymentStatus.name() == 'PENDING'}"
+                          th:action="@{/payments/{id}/status(id=${payment.id})}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="paymentStatus"
+                               value="COMPLETED">
+
+                        <button class="confirm-button"
+                                type="submit"
+                                th:text="${payment.transactionType.name() == 'REFUND'
+                                    ? 'Confirm Refund' : 'Confirm Payment'}">
+                        </button>
+
+                    </form>
+
+                    <!-- Create Refund: Manager and Admin only -->
+                    <a class="action-link refund-button"
+                       th:if="${!isCustomer
+                            and payment.transactionType.name() == 'PAYMENT'
+                            and payment.paymentStatus.name() == 'COMPLETED'}"
+                       th:href="@{/payments/{id}/refund(id=${payment.id})}">
+                        Create Refund
+                    </a>
+
+                    <!-- No available action -->
+                    <span class="no-action"
+                          th:if="${isCustomer
+                              or (payment.paymentStatus.name() != 'PENDING'
+                              and (payment.transactionType.name() != 'PAYMENT'
+                              or payment.paymentStatus.name() != 'COMPLETED'))}">
+                        No action available
+                    </span>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <footer>
+        <a th:href="@{/}">Back to Dashboard</a>
+    </footer>
+
+</body>
+</html>

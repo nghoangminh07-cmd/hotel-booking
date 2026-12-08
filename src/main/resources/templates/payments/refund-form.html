@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Refund - Hotel Booking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3b5b;
+        }
+
+        .payment-info, form {
+            max-width: 550px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .payment-info p {
+            margin: 10px 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 11px 20px;
+            background-color: #198754;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        a {
+            margin-left: 12px;
+            color: #1f3b5b;
+        }
+
+        .error-message {
+            max-width: 550px;
+            background-color: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5b5b5;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Create Refund</h1>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="payment-info">
+
+        <h3>Original Payment Information</h3>
+
+        <p>
+            <strong>Payment ID:</strong>
+            <span th:text="${originalPayment.id}"></span>
+        </p>
+
+        <p>
+            <strong>Booking ID:</strong>
+            <span th:text="${originalPayment.booking.id}"></span>
+        </p>
+
+        <p>
+            <strong>Original Amount:</strong>
+            <span th:text="${originalPayment.amount}"></span>
+            VND
+        </p>
+
+        <p>
+            <strong>Original Method:</strong>
+            <span th:text="${originalPayment.paymentMethod}"></span>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span th:text="${originalPayment.paymentStatus}"></span>
+        </p>
+
+    </div>
+
+    <form th:action="@{/payments/{id}/refund(id=${originalPayment.id})}"
+          method="post">
+
+        <label for="amount">Refund Amount (VND)</label>
+
+        <input type="number"
+               id="amount"
+               name="amount"
+               min="0.01"
+               step="0.01"
+               placeholder="Enter refund amount"
+               required>
+
+        <label for="refundMethod">Refund Method</label>
+
+        <select id="refundMethod"
+                name="refundMethod"
+                required>
+
+            <option value="">-- Select Refund Method --</option>
+
+            <option th:each="method : ${paymentMethods}"
+                    th:value="${method}"
+                    th:text="${method}">
+            </option>
+
+        </select>
+
+        <p class="note">
+            The refund method can be different from the original payment method.
+            The system will validate the remaining refundable amount.
+        </p>
+
+        <button type="submit">Create Refund</button>
+
+        <a th:href="@{/payments}">Cancel</a>
+
+    </form>
+
+</body>
+</html>

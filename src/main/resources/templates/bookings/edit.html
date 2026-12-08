@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Booking - Hotel Booking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3b5b;
+        }
+
+        form {
+            max-width: 550px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 11px 20px;
+            background-color: #1f3b5b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        a {
+            margin-left: 12px;
+            color: #1f3b5b;
+        }
+
+        .error-message {
+            max-width: 550px;
+            background-color: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5b5b5;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Edit Booking</h1>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <form th:action="@{/bookings/{id}/edit(id=${booking.id})}"
+          method="post">
+
+        <label for="customerId">Customer</label>
+        <select id="customerId" name="customerId" required>
+
+            <option th:each="customer : ${customers}"
+                    th:value="${customer.id}"
+                    th:text="${customer.fullName}"
+                    th:selected="${customer.id == booking.customer.id}">
+            </option>
+
+        </select>
+
+        <label for="roomId">Room</label>
+        <select id="roomId" name="roomId" required>
+
+            <option th:each="room : ${rooms}"
+                    th:value="${room.id}"
+                    th:text="${'Room ' + room.roomNumber
+                    + ' - ' + room.roomType
+                    + ' - ' + room.pricePerNight + ' VND'}"
+                    th:selected="${room.id == booking.room.id}">
+            </option>
+
+        </select>
+
+        <label for="checkInDate">Check-in Date</label>
+        <input type="date"
+               id="checkInDate"
+               name="checkInDate"
+               th:value="${booking.checkInDate}"
+               required>
+
+        <label for="checkOutDate">Check-out Date</label>
+        <input type="date"
+               id="checkOutDate"
+               name="checkOutDate"
+               th:value="${booking.checkOutDate}"
+               required>
+
+        <button type="submit">Update Booking</button>
+
+        <a th:href="@{/bookings}">Cancel</a>
+
+    </form>
+
+</body>
+</html>

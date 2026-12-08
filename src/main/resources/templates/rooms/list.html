@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Room Management - Hotel Booking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3b5b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1f3b5b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f5f8;
+        }
+
+        .empty-message {
+            margin-top: 20px;
+            color: #777;
+        }
+
+        .action-link, .add-button {
+            display: inline-block;
+            padding: 9px 14px;
+            background-color: #1f3b5b;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .action-link:hover, .add-button:hover {
+            background-color: #315879;
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            color: #237a35;
+            border: 1px solid #b7dfbd;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .error-message {
+            background-color: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5b5b5;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .info-message {
+            background-color: #eaf2f8;
+            color: #1f3b5b;
+            border: 1px solid #c5d9eb;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        footer {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Hotel Room Management</h1>
+
+    <p>Room List</p>
+
+    <!-- Customer information -->
+    <div class="info-message"
+         th:if="${isCustomer}">
+        Only currently active rooms are displayed.
+    </div>
+
+    <!-- Add room: Manager and Admin only -->
+    <p th:if="${!isCustomer}">
+        <a class="add-button" th:href="@{/rooms/new}">
+            + Add New Room
+        </a>
+    </p>
+
+    <div class="success-message"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <p class="empty-message"
+       th:if="${#lists.isEmpty(rooms)}">
+        No rooms found.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(rooms)}">
+
+        <thead>
+            <tr>
+                <th>Room Number</th>
+                <th>Room Type</th>
+                <th>Price Per Night</th>
+                <th>Capacity</th>
+                <th>Status</th>
+                <th>Description</th>
+                <th th:if="${!isCustomer}">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="room : ${rooms}">
+
+                <td th:text="${room.roomNumber}"></td>
+
+                <td th:text="${room.roomType}"></td>
+
+                <td th:text="${room.pricePerNight}"></td>
+
+                <td th:text="${room.capacity}"></td>
+
+                <td th:text="${room.status}"></td>
+
+                <td th:text="${room.description}"></td>
+
+                <!-- Edit room: Manager and Admin only -->
+                <td th:if="${!isCustomer}">
+
+                    <a class="action-link"
+                       th:href="@{/rooms/{id}/edit(id=${room.id})}">
+                        Edit
+                    </a>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <footer>
+        <a th:href="@{/}">Back to Dashboard</a>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit User Account - Hotel Booking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3b5b;
+        }
+
+        form {
+            max-width: 550px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e1e6ed;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            font-weight: bold;
+        }
+
+        input[type="email"],
+        select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .account-id {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f2f5f8;
+            border-radius: 4px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            display: inline;
+            margin: 0;
+        }
+
+        .info-message {
+            background-color: #eaf2f8;
+            color: #1f3b5b;
+            border: 1px solid #c5d9eb;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+            line-height: 1.5;
+        }
+
+        .error-message {
+            background-color: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5b5b5;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 11px 20px;
+            background-color: #1f3b5b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #315879;
+        }
+
+        a {
+            margin-left: 12px;
+            color: #1f3b5b;
+        }
+
+        .password-note {
+            margin-top: 15px;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Edit User Account</h1>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="info-message">
+        You can change the email address, user role and account status.
+        The existing password will remain unchanged.
+    </div>
+
+    <form th:action="@{/admin/users/{id}/edit(id=${user.id})}"
+          method="post">
+
+        <div class="account-id">
+            <strong>User ID:</strong>
+            <span th:text="${user.id}"></span>
+        </div>
+
+        <!-- Email -->
+        <label for="email">Email Address</label>
+
+        <input type="email"
+               id="email"
+               name="email"
+               th:value="${user.email}"
+               maxlength="150"
+               required>
+
+        <!-- User role -->
+        <label for="role">User Role</label>
+
+        <select id="role"
+                name="role"
+                required>
+
+            <option th:each="availableRole : ${roles}"
+                    th:value="${availableRole}"
+                    th:text="${availableRole}"
+                    th:selected="${availableRole == user.role}">
+            </option>
+
+        </select>
+
+        <!-- Account status -->
+        <div class="checkbox-group">
+
+            <input type="checkbox"
+                   id="enabled"
+                   name="enabled"
+                   value="true"
+                   th:checked="${user.enabled}">
+
+            <label for="enabled">
+                Account Enabled
+            </label>
+
+        </div>
+
+        <p class="password-note">
+            Password information is protected and cannot be viewed here.
+        </p>
+
+        <button type="submit">
+            Save Changes
+        </button>
+
+        <a th:href="@{/admin/users}">
+            Cancel
+        </a>
+
+    </form>
+
+</body>
+</html>

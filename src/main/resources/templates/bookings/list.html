@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Management - Hotel Booking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 35px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1f3b5b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1f3b5b;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f5f8;
+        }
+
+        .empty-message {
+            margin-top: 20px;
+            color: #777;
+        }
+
+        .action-form {
+            display: inline-block;
+            margin: 3px;
+        }
+
+        .action-link, button {
+            display: inline-block;
+            padding: 8px 11px;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .add-button {
+            background-color: #198754;
+            padding: 10px 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .edit-button {
+            background-color: #1f3b5b;
+        }
+
+        .confirm-button {
+            background-color: #198754;
+        }
+
+        .checkin-button {
+            background-color: #0d6efd;
+        }
+
+        .checkout-button {
+            background-color: #6f42c1;
+        }
+
+        .cancel-button {
+            background-color: #dc3545;
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            color: #237a35;
+            border: 1px solid #b7dfbd;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .error-message {
+            background-color: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5b5b5;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Hotel Booking Management</h1>
+    <p>Booking List</p>
+
+    <p>
+        <a class="add-button" th:href="@{/bookings/new}">
+            + Create New Booking
+        </a>
+    </p>
+
+    <div class="success-message"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <p class="empty-message"
+       th:if="${#lists.isEmpty(bookings)}">
+        No bookings found.
+    </p>
+
+    <table th:if="${not #lists.isEmpty(bookings)}">
+
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Customer</th>
+                <th>Room Number</th>
+                <th>Check-in</th>
+                <th>Planned Check-out</th>
+                <th>Original Amount</th>
+                <th>Status</th>
+                <th>Actual Check-out</th>
+                <th>Actual Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="booking : ${bookings}">
+
+                <td th:text="${booking.id}"></td>
+
+                <td th:text="${booking.customer.fullName}"></td>
+
+                <td th:text="${booking.room.roomNumber}"></td>
+
+                <td th:text="${booking.checkInDate}"></td>
+
+                <td th:text="${booking.checkOutDate}"></td>
+
+                <td th:text="${booking.totalAmount}"></td>
+
+                <td class="status"
+                    th:text="${booking.status}">
+                </td>
+
+                <td th:text="${booking.actualCheckOutDate != null
+                    ? booking.actualCheckOutDate : '-'}">
+                </td>
+
+                <td th:text="${booking.actualAmount != null
+                    ? booking.actualAmount : '-'}">
+                </td>
+
+                <td>
+
+                    <!-- Edit Booking: Manager and Admin only -->
+                    <a class="action-link edit-button"
+                       th:if="${!isCustomer
+                            and (booking.status.name() == 'PENDING'
+                            or booking.status.name() == 'CONFIRMED')}"
+                       th:href="@{/bookings/{id}/edit(id=${booking.id})}">
+                        Edit
+                    </a>
+
+                    <!-- Confirm Booking: Manager and Admin only -->
+                    <form class="action-form"
+                          th:if="${!isCustomer
+                               and booking.status.name() == 'PENDING'}"
+                          th:action="@{/bookings/{id}/confirm(id=${booking.id})}"
+                          method="post">
+
+                        <button class="confirm-button" type="submit">
+                            Confirm
+                        </button>
+
+                    </form>
+
+                    <!-- Check-in: Manager and Admin only -->
+                    <form class="action-form"
+                          th:if="${!isCustomer
+                               and booking.status.name() == 'CONFIRMED'}"
+                          th:action="@{/bookings/{id}/check-in(id=${booking.id})}"
+                          method="post">
+
+                        <button class="checkin-button" type="submit">
+                            Check-in
+                        </button>
+
+                    </form>
+
+                    <!-- Check-out: Manager and Admin only -->
+                    <form class="action-form"
+                          th:if="${!isCustomer
+                               and booking.status.name() == 'CHECKED_IN'}"
+                          th:action="@{/bookings/{id}/check-out(id=${booking.id})}"
+                          method="post"
+                          onsubmit="return confirm('Confirm customer check-out?');">
+
+                        <button class="checkout-button" type="submit">
+                            Check-out
+                        </button>
+
+                    </form>
+
+                    <!-- Cancel Booking: Customer, Manager and Admin -->
+                    <form class="action-form"
+                          th:if="${booking.status.name() == 'PENDING'
+                               or booking.status.name() == 'CONFIRMED'}"
+                          th:action="@{/bookings/{id}/cancel(id=${booking.id})}"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                        <button class="cancel-button" type="submit">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                    <!-- No available action for the current role and status -->
+                    <span
+                        th:if="${(isCustomer
+                            and (booking.status.name() == 'CHECKED_IN'
+                            or booking.status.name() == 'CHECKED_OUT'
+                            or booking.status.name() == 'CANCELLED'))
+                            or (!isCustomer
+                            and (booking.status.name() == 'CHECKED_OUT'
+                            or booking.status.name() == 'CANCELLED'))}">
+                        No action available
+                    </span>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <footer>
+        <a th:href="@{/}">Back to Dashboard</a>
+    </footer>
+
+</body>
+</html>
