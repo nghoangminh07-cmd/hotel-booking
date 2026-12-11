@@ -3,52 +3,136 @@
 
 ## Giới thiệu
 
-Hotel Booking System là dự án xây dựng hệ thống hỗ trợ quản lý thông tin khách sạn và đặt phòng trực tuyến. Hệ thống được phát triển nhằm tạo ra một môi trường thuận tiện để khách hàng có thể tìm hiểu thông tin phòng, đăng ký tài khoản, đăng nhập và thực hiện các thao tác đặt phòng thông qua giao diện website.
+Hotel Booking System là dự án xây dựng hệ thống hỗ trợ quản lý và đặt phòng khách sạn thông qua nền tảng web. Hệ thống hướng đến việc cung cấp một môi trường thuận tiện để người dùng tìm hiểu thông tin phòng, đăng ký tài khoản, đăng nhập và thực hiện các thao tác đặt phòng trực tuyến.
 
-Dự án sử dụng Java và Spring Boot để xây dựng phần xử lý nghiệp vụ phía máy chủ, kết hợp với MySQL để lưu trữ và quản lý dữ liệu. Thông qua việc kết hợp các công nghệ này, hệ thống hướng đến việc tổ chức dữ liệu một cách có cấu trúc, hỗ trợ xử lý các yêu cầu từ người dùng và duy trì thông tin đặt phòng trong cơ sở dữ liệu.
+Dự án được phát triển bằng ngôn ngữ Java, sử dụng Spring Boot làm nền tảng xử lý phía máy chủ và MySQL làm hệ quản trị cơ sở dữ liệu. Các thành phần được tổ chức nhằm hỗ trợ tiếp nhận yêu cầu từ người dùng, xử lý nghiệp vụ và lưu trữ thông tin trong cơ sở dữ liệu.
 
-Khác với một chương trình chỉ hoạt động trên máy tính cá nhân, Hotel Booking System được định hướng theo mô hình ứng dụng web. Người dùng có thể truy cập hệ thống thông qua trình duyệt mà không cần cài đặt môi trường Java hoặc MySQL trên thiết bị của mình khi sử dụng bản website đã được triển khai.
+Hotel Booking System không chỉ được xây dựng để chạy trên máy tính của người phát triển mà còn được thử nghiệm triển khai lên môi trường Internet. Thông qua Cloudflare Quick Tunnel, hệ thống có thể tạo một đường dẫn công khai để người dùng truy cập bằng trình duyệt trên máy tính hoặc điện thoại mà không cần tải mã nguồn hay cài đặt môi trường lập trình.
 
-Dự án cũng đã được thử nghiệm truy cập từ mạng Internet bên ngoài thông qua Cloudflare Tunnel. Quá trình thử nghiệm bao gồm truy cập trang đăng nhập, đăng ký tài khoản mới bằng email, đăng nhập và thực hiện đặt phòng. Thông tin đặt phòng tương ứng được ghi nhận trong bảng `bookings` của cơ sở dữ liệu MySQL.
+Trong quá trình thử nghiệm truy cập công khai, các chức năng đăng ký tài khoản bằng email, đăng nhập và đặt phòng đã được thực hiện thành công từ một thiết bị sử dụng mạng Internet bên ngoài. Thông tin đặt phòng tương ứng cũng đã được xác nhận lưu trữ trong bảng `bookings` của cơ sở dữ liệu MySQL.
+
+## Truy cập và sử dụng website
+
+### 1. Dành cho người dùng không có tài khoản GitHub
+
+Người dùng có thể truy cập trực tiếp Hotel Booking System thông qua đường dẫn website bên dưới.
+
+**Đường dẫn truy cập:**
+
+[Truy cập Hotel Booking System](https://openings-constant-route-valuation.trycloudflare.com/login)
+
+Bạn không cần:
+- Có tài khoản GitHub.
+- Tải mã nguồn dự án.
+- Cài đặt Java hoặc Maven.
+- Cài đặt MySQL trên thiết bị sử dụng.
+- Kết nối với mạng nội bộ của người phát triển.
+
+Chỉ cần một thiết bị có trình duyệt web và kết nối Internet.
+
+**Lưu ý:** Người dùng vẫn cần tạo tài khoản khách hàng để sử dụng các chức năng yêu cầu đăng nhập, đặc biệt là đặt phòng.
+
+### 2. Hướng dẫn đăng ký tài khoản mới
+
+Nếu chưa có tài khoản, người dùng có thể tự đăng ký trực tiếp trên website mà không cần được quản trị viên cấp tài khoản trước.
+
+Các bước thực hiện:
+
+1. Mở đường dẫn Hotel Booking System ở phía trên.
+2. Tại trang đăng nhập, tìm và chọn chức năng đăng ký tài khoản (Register/Sign Up).
+3. Nhập địa chỉ email theo yêu cầu của biểu mẫu.
+4. Nhập mật khẩu và các thông tin cần thiết khác.
+5. Kiểm tra lại thông tin đã nhập.
+6. Gửi biểu mẫu đăng ký và chờ hệ thống xử lý.
+7. Sau khi đăng ký thành công, quay lại trang đăng nhập để sử dụng tài khoản mới.
+
+Mỗi người dùng nên sử dụng một địa chỉ email hợp lệ và thông tin đăng nhập riêng. Không sử dụng mật khẩu quan trọng đang được dùng cho các dịch vụ cá nhân khác khi trải nghiệm bản demo.
+
+### 3. Hướng dẫn đăng nhập
+
+Sau khi có tài khoản, người dùng thực hiện đăng nhập bằng email và mật khẩu đã đăng ký.
+
+1. Mở trang đăng nhập của hệ thống.
+2. Nhập địa chỉ email.
+3. Nhập mật khẩu tương ứng.
+4. Chọn nút đăng nhập (Login).
+5. Chờ hệ thống xác thực thông tin.
+6. Khi đăng nhập thành công, hệ thống sẽ chuyển đến giao diện sử dụng tương ứng.
+
+Nếu không đăng nhập được, hãy kiểm tra lại email, mật khẩu và trạng thái tài khoản.
+
+### 4. Hướng dẫn đặt phòng
+
+Sau khi đăng nhập, người dùng có thể sử dụng các chức năng đặt phòng được cung cấp trên giao diện.
+
+Quy trình cơ bản:
+
+1. Mở khu vực hiển thị danh sách phòng.
+2. Tìm hiểu thông tin các phòng được hệ thống cung cấp.
+3. Lựa chọn phòng phù hợp với nhu cầu.
+4. Nhập các thông tin đặt phòng theo biểu mẫu, bao gồm thời gian lưu trú và những thông tin bắt buộc khác.
+5. Kiểm tra lại thông tin đã nhập.
+6. Gửi yêu cầu đặt phòng.
+7. Chờ hệ thống xử lý và hiển thị kết quả.
+
+Khi yêu cầu được xử lý thành công, thông tin đặt phòng sẽ được ghi nhận trong hệ thống. Người dùng nên kiểm tra thông báo xác nhận hoặc thông tin đặt phòng trên giao diện sau khi hoàn tất thao tác.
+
+**Lưu ý:** Đây là phiên bản demo phục vụ mục đích học tập và thử nghiệm. Không sử dụng hệ thống để cung cấp thông tin thanh toán thật hoặc thực hiện các giao dịch tài chính ngoài phạm vi được hỗ trợ.
+
+### 5. Lưu ý về đường dẫn demo
+
+Website hiện được công khai bằng Cloudflare Quick Tunnel, do đó đường dẫn truy cập có một số đặc điểm:
+
+- Đường dẫn chỉ hoạt động khi ứng dụng Spring Boot, cơ sở dữ liệu MySQL và Cloudflare Tunnel vẫn đang chạy.
+- Máy tính đang lưu trữ ứng dụng cần được bật và có kết nối Internet.
+- Khi người vận hành dừng Tunnel, người dùng bên ngoài sẽ không thể truy cập website.
+- Khi tạo Tunnel mới, địa chỉ công khai có thể thay đổi.
+- Đây là đường dẫn thử nghiệm, không phải tên miền cố định hoặc dịch vụ hosting được bảo đảm hoạt động liên tục.
+
+Nếu đường dẫn không truy cập được, có thể bản demo đang tạm ngừng hoạt động. Người dùng có thể thử lại khi hệ thống được khởi động trở lại.
 
 ## Mục tiêu của dự án
 
-Các mục tiêu chính của Hotel Booking System bao gồm:
+Hotel Booking System được xây dựng với các mục tiêu chính:
 
-- Xây dựng một ứng dụng web hỗ trợ hoạt động tìm kiếm và đặt phòng khách sạn.
-- Cung cấp cơ chế đăng ký tài khoản mới để người dùng có thể chủ động tạo tài khoản và sử dụng dịch vụ.
-- Hỗ trợ đăng nhập bằng địa chỉ email và mật khẩu đã đăng ký.
-- Tiếp nhận và xử lý thông tin đặt phòng từ người dùng.
+- Tạo một hệ thống hỗ trợ đặt phòng khách sạn thông qua giao diện web.
+- Cho phép người dùng tự đăng ký tài khoản bằng email.
+- Hỗ trợ đăng nhập và sử dụng các chức năng dành cho khách hàng.
+- Cung cấp khả năng xem thông tin phòng và gửi yêu cầu đặt phòng.
 - Lưu trữ thông tin tài khoản và đặt phòng trong cơ sở dữ liệu MySQL.
-- Tổ chức chương trình theo mô hình phù hợp với ứng dụng Java Spring Boot.
-- Thử nghiệm khả năng truy cập hệ thống từ các thiết bị và mạng Internet khác nhau.
+- Sử dụng Java Spring Boot để xử lý các yêu cầu và nghiệp vụ phía máy chủ.
+- Kiểm tra khả năng truy cập ứng dụng từ các thiết bị và mạng Internet bên ngoài.
 
-Dự án tập trung vào việc xây dựng và kiểm tra các nghiệp vụ cơ bản của một hệ thống đặt phòng trực tuyến, đồng thời tạo điều kiện để tiếp tục mở rộng các chức năng trong tương lai.
+Dự án cũng là cơ hội vận dụng kiến thức về lập trình Java, xây dựng ứng dụng web, kết nối cơ sở dữ liệu và triển khai phần mềm trong môi trường thực tế.
 
 ## Công nghệ sử dụng
 
 Các công nghệ chính được sử dụng trong dự án:
 
-- **Java:** Ngôn ngữ lập trình chính, được sử dụng để xây dựng ứng dụng phía máy chủ.
-- **Spring Boot:** Nền tảng phát triển ứng dụng Java, hỗ trợ tổ chức và triển khai các thành phần xử lý nghiệp vụ.
-- **MySQL:** Hệ quản trị cơ sở dữ liệu quan hệ, đảm nhiệm việc lưu trữ thông tin người dùng và các giao dịch đặt phòng.
-- **Maven:** Công cụ quản lý dự án và các thư viện phụ thuộc (nếu dự án sử dụng cấu hình Maven).
-- **Cloudflare Tunnel:** Công cụ hỗ trợ tạo đường dẫn truy cập công khai đến ứng dụng đang chạy trên máy tính nội bộ trong quá trình thử nghiệm.
+- **Java:** Ngôn ngữ lập trình chính được sử dụng để xây dựng hệ thống.
+- **Spring Boot:** Nền tảng phát triển ứng dụng Java phía máy chủ, hỗ trợ xử lý các yêu cầu và nghiệp vụ.
+- **MySQL:** Hệ quản trị cơ sở dữ liệu quan hệ, lưu trữ thông tin người dùng và đặt phòng.
+- **Apache Maven:** Công cụ quản lý dự án, biên dịch chương trình và các thư viện phụ thuộc.
+- **Cloudflare Tunnel:** Công cụ hỗ trợ công khai tạm thời ứng dụng đang chạy trên máy tính nội bộ để truy cập từ Internet.
 
-Ngoài ra, người dùng có thể sử dụng các trình duyệt phổ biến như Google Chrome, Microsoft Edge hoặc Mozilla Firefox để truy cập website.
+Người dùng cuối không cần cài đặt các công nghệ trên để sử dụng bản website đã được triển khai thử nghiệm.
 
-## Yêu cầu môi trường
+## Hướng dẫn dành cho người muốn tải mã nguồn
 
-Để tải mã nguồn và chạy Hotel Booking System trên máy tính cá nhân, cần chuẩn bị các thành phần sau:
+Phần này dành cho những người muốn tìm hiểu cấu trúc chương trình, chạy ứng dụng trên máy tính cá nhân hoặc tiếp tục phát triển các chức năng của dự án.
 
-- Java Development Kit (JDK) với phiên bản tương thích được khai báo trong cấu hình dự án.
+### 1. Yêu cầu môi trường
+
+Trước khi chạy dự án, cần chuẩn bị:
+
+- Java Development Kit (JDK) với phiên bản tương thích với cấu hình dự án.
 - Apache Maven hoặc Maven Wrapper đi kèm dự án.
-- MySQL Server đã được cài đặt và có thể khởi động.
-- Một công cụ phát triển Java như IntelliJ IDEA, Eclipse hoặc Visual Studio Code.
-- Trình duyệt web để kiểm tra giao diện và các chức năng của hệ thống.
-- Kết nối Internet để tải các thư viện phụ thuộc cần thiết trong lần chạy đầu tiên.
+- MySQL Server.
+- MySQL Workbench hoặc một công cụ quản lý cơ sở dữ liệu tương đương.
+- IntelliJ IDEA, Eclipse hoặc Visual Studio Code có hỗ trợ phát triển Java.
+- Kết nối Internet để tải các thư viện phụ thuộc khi cần thiết.
 
-Trước khi bắt đầu, cần kiểm tra máy tính đã cài đặt Java và Maven hay chưa. Có thể mở Terminal hoặc PowerShell và sử dụng các lệnh:
+Có thể kiểm tra môi trường Java và Maven bằng các lệnh:
 
 ```bash
 java -version
@@ -58,22 +142,25 @@ java -version
 mvn -version
 ```
 
-Nếu các lệnh trả về thông tin phiên bản tương ứng, môi trường cơ bản đã sẵn sàng. Trường hợp sử dụng Maven Wrapper, có thể chạy dự án bằng tệp wrapper mà không cần cài đặt Maven độc lập, tùy theo cấu hình hiện có.
+Nếu các lệnh hiển thị thông tin phiên bản tương ứng, môi trường cơ bản đã sẵn sàng.
 
-## Tải và cấu hình dự án
+### 2. Tải mã nguồn từ GitHub
 
-### 1. Tải mã nguồn
+Truy cập repository GitHub của Hotel Booking System.
 
-Truy cập repository GitHub của dự án Hotel Booking System.
+Có hai cách tải mã nguồn:
 
-Có thể tải mã nguồn bằng cách:
+**Cách 1: Download ZIP**
 
 1. Mở repository trên GitHub.
-2. Chọn nút **Code**.
-3. Chọn **Download ZIP**.
-4. Sau khi tải xuống, giải nén tệp ZIP vào thư mục mong muốn trên máy tính.
+2. Chọn nút Code.
+3. Chọn Download ZIP.
+4. Chờ quá trình tải hoàn tất.
+5. Giải nén tệp ZIP vào thư mục mong muốn.
 
-Nếu đã cài Git, có thể sử dụng lệnh:
+**Cách 2: Sử dụng Git**
+
+Nếu máy tính đã cài đặt Git, mở Terminal hoặc PowerShell và thực hiện:
 
 ```bash
 git clone <REPOSITORY_URL>
@@ -85,28 +172,30 @@ Sau đó chuyển đến thư mục dự án:
 cd <PROJECT_DIRECTORY>
 ```
 
-Thư mục gốc cần có tệp cấu hình Maven `pom.xml` và thư mục mã nguồn `src` nếu dự án sử dụng cấu trúc Maven thông thường.
+Trong đó, `<REPOSITORY_URL>` là địa chỉ repository thực tế và `<PROJECT_DIRECTORY>` là thư mục mã nguồn sau khi tải xuống.
 
-### 2. Kiểm tra cấu trúc dự án
+### 3. Kiểm tra cấu trúc dự án
 
 Sau khi giải nén hoặc tải mã nguồn, kiểm tra các thành phần chính:
 
-- `pom.xml`: Chứa thông tin cấu hình dự án và các thư viện phụ thuộc.
-- `src/main/java`: Chứa các lớp Java và phần xử lý nghiệp vụ của ứng dụng.
-- `src/main/resources`: Chứa các tài nguyên và tệp cấu hình.
+- `pom.xml`: Tệp cấu hình Maven, chứa thông tin dự án và các thư viện phụ thuộc.
+- `src/main/java`: Chứa mã nguồn Java và các thành phần xử lý nghiệp vụ.
+- `src/main/resources`: Chứa các tài nguyên và tệp cấu hình của ứng dụng.
 - `src/test`: Có thể chứa mã nguồn phục vụ kiểm thử nếu dự án đã xây dựng phần này.
 
-Cấu trúc thư mục thực tế có thể khác nhau tùy cách tổ chức mã nguồn. Không nên tự ý đổi tên hoặc di chuyển các thành phần khi chưa xác định được sự phụ thuộc giữa chúng.
+Cấu trúc thực tế có thể có thêm các thư mục hoặc tệp khác tùy cách tổ chức chương trình.
 
-### 3. Cấu hình cơ sở dữ liệu MySQL
+Không nên tự ý đổi tên hoặc di chuyển các tệp cấu hình và thư mục mã nguồn khi chưa xác định được mối liên hệ giữa chúng.
+
+### 4. Cấu hình MySQL
 
 Trước tiên, khởi động MySQL Server trên máy tính.
 
-Mở MySQL Workbench hoặc công cụ quản lý MySQL tương đương, sau đó kiểm tra kết nối và chuẩn bị cơ sở dữ liệu theo cấu hình của dự án.
+Mở MySQL Workbench, kiểm tra kết nối đến máy chủ cơ sở dữ liệu và xác định database cần sử dụng.
 
-Tiếp theo, mở tệp cấu hình `application.properties` hoặc `application.yml` trong thư mục `src/main/resources`.
+Tiếp theo, mở tệp cấu hình ứng dụng trong thư mục `src/main/resources`. Tùy theo dự án, tệp này có thể là `application.properties` hoặc `application.yml`.
 
-Đối với cấu hình sử dụng `application.properties`, thông tin kết nối MySQL thường có dạng:
+Ví dụ cấu hình kết nối MySQL trong `application.properties`:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/<DATABASE_NAME>
@@ -116,267 +205,217 @@ spring.datasource.password=<MYSQL_PASSWORD>
 
 Trong đó:
 
-- `localhost:3306` là địa chỉ và cổng MySQL mặc định trong môi trường nội bộ.
-- `<DATABASE_NAME>` là tên cơ sở dữ liệu của dự án.
-- `<MYSQL_USERNAME>` là tài khoản sử dụng để kết nối MySQL.
-- `<MYSQL_PASSWORD>` là mật khẩu tương ứng.
+- `localhost:3306`: Địa chỉ và cổng MySQL trong môi trường cục bộ.
+- `<DATABASE_NAME>`: Tên database của dự án.
+- `<MYSQL_USERNAME>`: Tài khoản kết nối MySQL.
+- `<MYSQL_PASSWORD>`: Mật khẩu tương ứng.
 
-Các giá trị trên chỉ mang tính minh họa. Cần thay thế bằng thông tin kết nối thực tế của dự án.
+Các giá trị trên chỉ mang tính minh họa. Cần sử dụng đúng thông tin và cấu hình được cung cấp trong mã nguồn dự án.
 
-Nếu dự án sử dụng biến môi trường để lưu thông tin kết nối, cần thiết lập đúng các biến được khai báo trong cấu hình ứng dụng.
+Nếu dự án có tệp SQL khởi tạo database hoặc hướng dẫn tạo bảng riêng, hãy thực hiện theo tài liệu đi kèm. Không tự ý tạo các bảng có cấu trúc khác với thiết kế của ứng dụng.
 
-**Lưu ý:** Không đưa mật khẩu MySQL, thông tin tài khoản quản trị hoặc các khóa bí mật vào repository GitHub công khai. Các thông tin này cần được quản lý riêng trên máy triển khai.
+**Lưu ý bảo mật:** Không đưa mật khẩu MySQL hoặc thông tin kết nối nhạy cảm lên repository GitHub công khai. Những thông tin này cần được lưu trữ riêng trên máy chạy ứng dụng.
 
-### 4. Kiểm tra cơ sở dữ liệu
+### 5. Kiểm tra cơ sở dữ liệu
 
-Sau khi cấu hình kết nối, mở MySQL Workbench và kiểm tra database của dự án.
-
-Có thể sử dụng:
+Sau khi cấu hình MySQL, mở SQL Editor trong MySQL Workbench và kiểm tra các database:
 
 ```sql
 SHOW DATABASES;
 ```
 
-Sau khi xác định đúng database, chọn cơ sở dữ liệu:
+Chọn database của dự án:
 
 ```sql
 USE <DATABASE_NAME>;
 ```
 
-Tiếp tục kiểm tra các bảng:
+Kiểm tra các bảng:
 
 ```sql
 SHOW TABLES;
 ```
 
-Trong đó, bảng `bookings` được sử dụng để lưu trữ thông tin đặt phòng. Các bảng khác cần được đối chiếu với cấu trúc thực tế của dự án.
+Trong phiên bản đã thử nghiệm, bảng `bookings` được sử dụng để lưu trữ thông tin đặt phòng.
 
-Đảm bảo cơ sở dữ liệu đã có đầy đủ cấu trúc cần thiết trước khi khởi động ứng dụng. Nếu dự án có hướng dẫn khởi tạo hoặc dữ liệu mẫu riêng, cần thực hiện theo hướng dẫn đó.
-
-## Chạy chương trình
-
-Sau khi chuẩn bị Java, Maven và MySQL, có thể khởi động Hotel Booking System bằng các phương pháp sau.
-
-### Cách 1: Sử dụng IntelliJ IDEA hoặc Eclipse
-
-1. Mở IDE đã cài đặt.
-2. Chọn chức năng Import hoặc Open Project.
-3. Chọn thư mục gốc chứa dự án.
-4. Nếu IDE nhận diện dự án Maven, chờ quá trình tải và đồng bộ các thư viện phụ thuộc hoàn tất.
-5. Mở lớp khởi chạy ứng dụng Spring Boot có phương thức `main`.
-6. Chọn Run để khởi động chương trình.
-
-Trong quá trình khởi động, theo dõi cửa sổ Console để kiểm tra các thông báo. Nếu ứng dụng khởi động thành công, Spring Boot sẽ hiển thị thông tin máy chủ web đã được khởi chạy và cổng đang sử dụng.
-
-### Cách 2: Sử dụng Maven
-
-Mở Terminal hoặc PowerShell tại thư mục gốc dự án.
-
-Tải các thư viện và biên dịch chương trình:
-
-```bash
-mvn clean install
-```
-
-Sau khi quá trình hoàn tất, chạy ứng dụng:
-
-```bash
-mvn spring-boot:run
-```
-
-Nếu dự án có Maven Wrapper, có thể sử dụng lệnh tương ứng trên Windows:
-
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-Đối với các hệ điều hành sử dụng cú pháp thực thi shell:
-
-```bash
-./mvnw spring-boot:run
-```
-
-Khi ứng dụng khởi động thành công, mở trình duyệt và truy cập:
-
-```text
-http://localhost:8080
-```
-
-Nếu dự án sử dụng cổng hoặc đường dẫn truy cập khác, cần thay đổi địa chỉ cho phù hợp với cấu hình hiện tại.
-
-Trang đăng nhập có thể được truy cập tại đường dẫn:
-
-```text
-http://localhost:8080/login
-```
-
-Đây là địa chỉ sử dụng trong môi trường chạy cục bộ với cấu hình cổng mặc định được minh họa.
-
-## Hướng dẫn sử dụng
-
-### 1. Truy cập website
-
-Sau khi ứng dụng khởi động thành công, người dùng mở trình duyệt và nhập địa chỉ website.
-
-Tùy theo cấu hình, người dùng có thể truy cập trang chủ hoặc trang đăng nhập. Đối với bản chạy cục bộ, địa chỉ thường sử dụng là `http://localhost:8080`.
-
-Người dùng có thể truy cập trang đăng nhập để sử dụng tài khoản hiện có hoặc chuyển sang chức năng đăng ký để tạo tài khoản mới.
-
-### 2. Đăng ký tài khoản
-
-Đối với người chưa có tài khoản, hệ thống cung cấp chức năng đăng ký mới.
-
-Các bước thực hiện:
-
-1. Mở trang đăng nhập.
-2. Chọn chức năng Register hoặc Sign Up nếu được hiển thị.
-3. Nhập địa chỉ email theo yêu cầu của biểu mẫu.
-4. Nhập mật khẩu và các thông tin cần thiết khác.
-5. Kiểm tra lại dữ liệu đã nhập.
-6. Gửi biểu mẫu đăng ký và chờ hệ thống phản hồi.
-
-Nếu thông tin hợp lệ, hệ thống sẽ tiếp nhận yêu cầu và tạo tài khoản tương ứng.
-
-Mỗi tài khoản cần sử dụng địa chỉ email phù hợp với yêu cầu của hệ thống. Người dùng nên lưu lại thông tin đăng nhập để sử dụng trong những lần truy cập tiếp theo.
-
-### 3. Đăng nhập
-
-Sau khi đăng ký thành công, người dùng có thể đăng nhập bằng email và mật khẩu đã đăng ký.
-
-Các bước thực hiện:
-
-1. Mở trang Login.
-2. Nhập địa chỉ email.
-3. Nhập mật khẩu.
-4. Nhấn nút đăng nhập.
-5. Chờ hệ thống xác thực và chuyển đến giao diện sử dụng tương ứng.
-
-Nếu thông tin không chính xác, cần kiểm tra lại email và mật khẩu. Trường hợp tài khoản chưa được tạo thành công, người dùng cần thực hiện lại quy trình đăng ký.
-
-### 4. Xem thông tin phòng
-
-Sau khi đăng nhập, người dùng có thể truy cập khu vực hiển thị danh sách phòng theo chức năng được triển khai trong hệ thống.
-
-Khi lựa chọn phòng, nên kiểm tra các thông tin như mã phòng, loại phòng, mức giá và tình trạng phòng nếu giao diện cung cấp.
-
-Thông tin phòng là cơ sở để người dùng lựa chọn dịch vụ phù hợp với nhu cầu lưu trú của mình.
-
-### 5. Thực hiện đặt phòng
-
-Đây là một trong những chức năng nghiệp vụ quan trọng của Hotel Booking System.
-
-Quy trình cơ bản:
-
-1. Đăng nhập bằng tài khoản khách hàng.
-2. Mở danh sách phòng.
-3. Chọn phòng cần đặt.
-4. Nhập các thông tin liên quan đến thời gian lưu trú theo biểu mẫu.
-5. Kiểm tra lại thông tin đặt phòng.
-6. Gửi yêu cầu đặt phòng.
-7. Chờ hệ thống xử lý và hiển thị kết quả.
-
-Khi yêu cầu được xử lý thành công, thông tin tương ứng sẽ được ghi nhận trong cơ sở dữ liệu MySQL, tại bảng `bookings`.
-
-Người dùng nên kiểm tra lại thông tin đặt phòng sau khi thao tác để bảo đảm dữ liệu được ghi nhận đúng.
-
-## Sử dụng theo vai trò
-
-Hotel Booking System hướng đến việc phục vụ người dùng bên ngoài thông qua tài khoản đăng ký và đăng nhập. Có thể phân biệt các nhóm sử dụng như sau, tùy theo chức năng và quyền hạn được cấu hình trong phiên bản triển khai:
-
-- **Khách truy cập (Guest):** Truy cập website, tìm hiểu thông tin và sử dụng các chức năng công khai mà không cần đăng nhập.
-- **Khách hàng (Customer):** Đăng ký tài khoản bằng email, đăng nhập, xem thông tin phòng và thực hiện các thao tác đặt phòng.
-- **Quản trị viên (Administrator):** Sử dụng các chức năng quản lý hệ thống nếu phiên bản triển khai có hỗ trợ vai trò quản trị.
-
-Tài khoản được tạo thông qua biểu mẫu đăng ký công khai cần được giới hạn ở quyền khách hàng theo cơ chế phân quyền của ứng dụng. Người dùng không được tự ý đăng ký tài khoản quản trị thông qua biểu mẫu dành cho khách hàng.
-
-Các chức năng quản trị, nếu có, cần được sử dụng bằng tài khoản được cấp riêng và tuân theo quyền hạn đã thiết lập.
-
-## Kiểm tra dữ liệu đặt phòng
-
-Thông tin đặt phòng sau khi được hệ thống tiếp nhận cần được lưu trữ trong MySQL để phục vụ việc truy xuất và quản lý.
-
-Có thể mở MySQL Workbench, chọn database của dự án và chạy:
-
-```sql
-SHOW TABLES;
-```
-
-Kiểm tra bảng đặt phòng:
+Có thể kiểm tra cấu trúc bảng bằng lệnh:
 
 ```sql
 DESCRIBE bookings;
 ```
 
-Để xem dữ liệu được lưu trong bảng:
+Để xem các bản ghi đặt phòng:
 
 ```sql
 SELECT * FROM bookings;
 ```
 
-Khi kiểm tra, có thể đối chiếu bản ghi mới với thao tác đặt phòng vừa thực hiện trên website.
+Việc kiểm tra cơ sở dữ liệu giúp xác nhận các thao tác trên website đã được ghi nhận và lưu trữ đúng theo cấu trúc của dự án.
 
-Không nên chia sẻ công khai các thông tin nhạy cảm của khách hàng hoặc dữ liệu xác thực. Khi trình diễn, chỉ nên sử dụng dữ liệu thử nghiệm.
+## Chạy chương trình
 
-## Truy cập công khai qua Internet
+Sau khi chuẩn bị Java, Maven và MySQL, có thể khởi chạy ứng dụng bằng IDE hoặc Terminal.
 
-Ngoài phương thức chạy trên máy tính cá nhân, hệ thống đã được thử nghiệm truy cập từ Internet bên ngoài thông qua Cloudflare Quick Tunnel.
+### Cách 1: Sử dụng IntelliJ IDEA hoặc Eclipse
 
-Đường dẫn demo hiện tại:
+1. Mở IDE.
+2. Chọn chức năng Open hoặc Import Project.
+3. Chọn thư mục gốc của Hotel Booking System.
+4. Chờ IDE nhận diện cấu hình Maven và tải các thư viện cần thiết.
+5. Tìm lớp khởi chạy ứng dụng Spring Boot có phương thức `main`.
+6. Chọn Run để khởi động chương trình.
+7. Theo dõi cửa sổ Console để kiểm tra trạng thái khởi động.
 
-[Hotel Booking System – Trang đăng nhập](https://openings-constant-route-valuation.trycloudflare.com/login)
+Nếu ứng dụng khởi động thành công, Spring Boot sẽ hiển thị thông báo tương ứng với máy chủ web và cổng đang sử dụng.
 
-Người dùng có thể mở đường dẫn bằng trình duyệt trên máy tính hoặc điện thoại. Trong quá trình thử nghiệm, hệ thống đã hỗ trợ các thao tác truy cập trang đăng nhập, đăng ký tài khoản mới bằng email, đăng nhập và đặt phòng. Bản ghi đặt phòng tương ứng cũng đã được xác nhận trong MySQL.
+### Cách 2: Sử dụng Maven
 
-**Lưu ý quan trọng về bản demo:**
+Mở Terminal hoặc PowerShell tại thư mục gốc dự án.
 
-- Đường dẫn Cloudflare Quick Tunnel là đường dẫn thử nghiệm tạm thời.
-- Máy tính lưu trữ ứng dụng cần được bật và có kết nối Internet.
-- MySQL và Spring Boot phải tiếp tục hoạt động.
-- Cửa sổ Terminal chạy Cloudflare Tunnel không được đóng trong thời gian sử dụng.
-- Khi Tunnel bị dừng, đường dẫn công khai sẽ không còn truy cập được.
-- Khi tạo Tunnel mới, địa chỉ truy cập có thể thay đổi.
+Biên dịch và kiểm tra các thành phần:
 
-Do đó, đường dẫn demo không phải địa chỉ hosting cố định và không được bảo đảm hoạt động liên tục.
+```bash
+mvn clean install
+```
+
+Khởi chạy ứng dụng:
+
+```bash
+mvn spring-boot:run
+```
+
+Nếu sử dụng Maven Wrapper trên Windows:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Trên Linux hoặc macOS:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Chỉ sử dụng lệnh Maven Wrapper nếu repository có cung cấp các tệp wrapper tương ứng.
+
+### 3. Truy cập trên máy tính cá nhân
+
+Sau khi chương trình khởi động thành công, mở trình duyệt và nhập địa chỉ:
+
+```text
+http://localhost:8080
+```
+
+Trang đăng nhập có thể được truy cập tại:
+
+```text
+http://localhost:8080/login
+```
+
+Các địa chỉ trên giả định ứng dụng đang sử dụng cổng 8080. Nếu cấu hình cổng khác, cần thay đổi địa chỉ tương ứng.
+
+## Sử dụng hệ thống theo chức năng
+
+### 1. Khách truy cập
+
+Người chưa đăng nhập có thể truy cập website và xem những nội dung công khai được hệ thống cung cấp.
+
+Để sử dụng các chức năng yêu cầu tài khoản, người dùng cần đăng ký và đăng nhập trước.
+
+### 2. Khách hàng
+
+Tài khoản khách hàng được tạo thông qua biểu mẫu đăng ký trên website.
+
+Sau khi đăng nhập, khách hàng có thể sử dụng các chức năng được cấp quyền, bao gồm:
+
+- Truy cập khu vực dành cho khách hàng.
+- Xem thông tin phòng được hệ thống hiển thị.
+- Lựa chọn phòng phù hợp.
+- Gửi yêu cầu đặt phòng.
+- Theo dõi kết quả xử lý yêu cầu theo chức năng hiện có.
+
+Người dùng chỉ được thao tác trên những dữ liệu và chức năng thuộc quyền hạn của tài khoản.
+
+### 3. Quản trị viên
+
+Nếu phiên bản triển khai có cung cấp chức năng quản trị, tài khoản quản trị được sử dụng riêng theo cơ chế phân quyền của hệ thống.
+
+Người dùng thông thường không được tự đăng ký hoặc tự cấp quyền quản trị thông qua biểu mẫu đăng ký khách hàng.
+
+Các chức năng quản trị cần được truy cập bằng tài khoản có thẩm quyền tương ứng.
+
+## Kiểm tra dữ liệu và xác nhận đặt phòng
+
+Sau khi đặt phòng thành công, thông tin tương ứng được lưu trữ trong cơ sở dữ liệu MySQL.
+
+Để kiểm tra, người vận hành có thể mở MySQL Workbench, chọn database của dự án và thực hiện:
+
+```sql
+SHOW TABLES;
+```
+
+Tiếp theo, xác định bảng `bookings` và xem dữ liệu:
+
+```sql
+SELECT * FROM bookings;
+```
+
+Trong quá trình thử nghiệm, một lượt đặt phòng được tạo từ thiết bị bên ngoài đã được xác nhận xuất hiện trong bảng này.
+
+Đây là cơ sở để kiểm tra sự liên kết giữa yêu cầu được gửi từ website, quá trình xử lý của Spring Boot và thao tác lưu trữ dữ liệu trong MySQL.
+
+Khi chia sẻ kết quả kiểm tra, không nên công khai thông tin cá nhân của khách hàng, mật khẩu hoặc các dữ liệu xác thực.
 
 ## Khi gặp lỗi
 
-Trong quá trình cài đặt và sử dụng, người dùng có thể gặp một số vấn đề sau:
+Trong quá trình cài đặt và sử dụng, có thể gặp một số vấn đề sau:
 
-- **Không truy cập được localhost:** Kiểm tra ứng dụng Spring Boot đã khởi động hay chưa, đồng thời xác nhận cổng truy cập có chính xác không.
-- **Không kết nối được MySQL:** Kiểm tra MySQL Server, tên database, tài khoản kết nối, mật khẩu và cấu hình trong `application.properties` hoặc `application.yml`.
-- **Maven báo thiếu thư viện:** Kiểm tra kết nối Internet, cấu hình Maven và thực hiện lại quá trình tải phụ thuộc.
-- **Không đăng ký được tài khoản:** Kiểm tra email, dữ liệu biểu mẫu và thông báo lỗi trong giao diện hoặc Terminal.
-- **Không đăng nhập được:** Xác nhận email và mật khẩu đã sử dụng khi đăng ký, đồng thời kiểm tra trạng thái tài khoản.
-- **Không đặt được phòng:** Kiểm tra các thông tin bắt buộc, lựa chọn phòng và phản hồi từ hệ thống. Nếu lỗi tiếp tục xuất hiện, cần xem log ứng dụng.
-- **Cloudflare không truy cập được website:** Kiểm tra cửa sổ Tunnel, trạng thái Spring Boot và cổng localhost mà Tunnel đang chuyển tiếp.
-- **Đường dẫn demo không còn hoạt động:** Có thể Tunnel đã bị dừng hoặc URL đã thay đổi. Cần khởi động lại Cloudflare Tunnel để tạo đường dẫn mới.
+- **Không mở được localhost:** Kiểm tra Spring Boot đã khởi động chưa và địa chỉ cổng có chính xác không.
+- **Không kết nối được MySQL:** Kiểm tra MySQL Server, tên database, tài khoản, mật khẩu và cấu hình kết nối trong tệp ứng dụng.
+- **Maven không tải được thư viện:** Kiểm tra kết nối Internet, cấu hình Maven và thử thực hiện lại lệnh biên dịch.
+- **Không đăng ký được tài khoản:** Kiểm tra email, thông tin biểu mẫu và thông báo lỗi do ứng dụng trả về.
+- **Không đăng nhập được:** Kiểm tra email và mật khẩu đã đăng ký, đồng thời xem log của Spring Boot nếu cần.
+- **Không đặt được phòng:** Kiểm tra thông tin bắt buộc, lựa chọn phòng và phản hồi của hệ thống.
+- **Không mở được đường dẫn Cloudflare:** Kiểm tra Spring Boot, MySQL và cửa sổ Terminal đang chạy Cloudflare Tunnel.
+- **Đường dẫn demo đã thay đổi:** Quick Tunnel có thể tạo URL mới sau mỗi lần khởi động lại. Cần lấy đường dẫn mới từ Terminal và cập nhật thông tin chia sẻ.
 
-Khi cần chẩn đoán, nên kiểm tra thông báo trong Terminal của Spring Boot trước, sau đó mới kiểm tra cơ sở dữ liệu hoặc cấu hình mạng.
+Khi gặp lỗi, nên kiểm tra log của ứng dụng Spring Boot trước, sau đó mới kiểm tra cấu hình database hoặc kết nối mạng.
 
-## Lưu ý về bảo mật và dữ liệu
+## Bảo mật và lưu ý khi sử dụng
 
-Hotel Booking System được thiết kế để có thể tiếp nhận truy cập từ Internet trong quá trình thử nghiệm. Vì vậy, người vận hành cần chú ý bảo vệ thông tin tài khoản và dữ liệu khách hàng.
+Hotel Booking System được thử nghiệm với khả năng truy cập từ Internet, do đó cần chú ý bảo vệ thông tin tài khoản và dữ liệu khách hàng.
 
-Không chia sẻ mật khẩu quản trị, thông tin kết nối MySQL hoặc các tệp cấu hình chứa thông tin bí mật lên repository công khai. Không mở trực tiếp cổng MySQL cho toàn bộ Internet.
+- Không chia sẻ mật khẩu quản trị hoặc thông tin kết nối MySQL.
+- Không đưa các tệp chứa thông tin bí mật lên repository công khai.
+- Không sử dụng mật khẩu quan trọng hoặc dữ liệu cá nhân thật trong bản demo.
+- Không mở trực tiếp cổng MySQL cho toàn bộ Internet.
+- Chỉ sử dụng các chức năng quản trị khi có quyền được cấp.
+- Không thực hiện các giao dịch thanh toán thật nếu chưa có hệ thống thanh toán được tích hợp và kiểm thử đầy đủ.
 
-Đối với bản thử nghiệm, nên sử dụng tài khoản và dữ liệu mẫu, tránh nhập thông tin cá nhân hoặc thông tin thanh toán thật. Người vận hành cũng cần kiểm tra cơ chế xác thực và phân quyền trước khi cho phép nhiều người sử dụng.
-
-Cloudflare Quick Tunnel chỉ phục vụ mục đích kiểm thử và trình diễn. Nếu muốn hệ thống hoạt động liên tục, cần triển khai ứng dụng lên máy chủ Internet phù hợp, cấu hình tên miền, HTTPS, cơ sở dữ liệu và cơ chế sao lưu.
+Cloudflare Quick Tunnel được sử dụng cho mục đích thử nghiệm và trình diễn. Phương án này không thay thế cho việc triển khai chính thức trên máy chủ có cấu hình bảo mật, sao lưu và vận hành ổn định.
 
 ## Phạm vi và định hướng phát triển
 
-Phiên bản hiện tại tập trung vào các nghiệp vụ cơ bản của hệ thống đặt phòng trực tuyến, đặc biệt là truy cập website, đăng ký tài khoản, đăng nhập, đặt phòng và lưu trữ thông tin trong MySQL.
+Phiên bản hiện tại tập trung vào việc xây dựng các nghiệp vụ cơ bản của hệ thống đặt phòng khách sạn, bao gồm truy cập website, đăng ký tài khoản bằng email, đăng nhập, đặt phòng và lưu trữ thông tin trong MySQL.
 
-Trong tương lai, hệ thống có thể được tiếp tục hoàn thiện thông qua việc mở rộng chức năng quản lý khách hàng, quản lý phòng, quản lý đặt phòng, theo dõi trạng thái lưu trú, thanh toán và các công cụ hỗ trợ quản trị.
+Trong quá trình phát triển tiếp theo, hệ thống có thể được mở rộng theo các hướng:
 
-Bên cạnh đó, có thể cải thiện giao diện trên thiết bị di động, tăng cường bảo mật, bổ sung kiểm thử tự động và tối ưu hoạt động khi có nhiều người dùng truy cập.
+- Hoàn thiện chức năng quản lý phòng và tình trạng phòng.
+- Bổ sung khả năng quản lý và theo dõi đặt phòng.
+- Tăng cường kiểm tra tính hợp lệ của thông tin đặt phòng.
+- Hoàn thiện phân quyền và bảo vệ tài khoản người dùng.
+- Cải thiện giao diện trên điện thoại và các thiết bị có kích thước màn hình khác nhau.
+- Bổ sung các chức năng quản trị phù hợp với yêu cầu thực tế.
+- Nâng cấp môi trường triển khai để duy trì khả năng truy cập ổn định hơn.
 
-Việc triển khai trên máy chủ độc lập cũng là một hướng phát triển nhằm duy trì khả năng truy cập công khai ổn định hơn, thay cho phương án Tunnel tạm thời đang sử dụng.
+Nếu cần đưa hệ thống vào hoạt động lâu dài, có thể chuyển từ phương án Cloudflare Quick Tunnel sang máy chủ VPS hoặc nền tảng hosting phù hợp, đồng thời cấu hình tên miền, HTTPS, database độc lập và cơ chế sao lưu.
 
 ## Kết luận
 
-Hotel Booking System là dự án ứng dụng Java Spring Boot và MySQL trong việc xây dựng một hệ thống đặt phòng khách sạn trực tuyến. Thông qua dự án, các kiến thức về lập trình Java, xử lý nghiệp vụ phía máy chủ, quản lý cơ sở dữ liệu và triển khai ứng dụng web được vận dụng vào một bài toán thực tế.
+Hotel Booking System là dự án ứng dụng Java Spring Boot và MySQL để xây dựng một hệ thống đặt phòng khách sạn trên nền tảng web.
 
-Quá trình thử nghiệm truy cập từ Internet, đăng ký tài khoản mới, đăng nhập và thực hiện đặt phòng cho thấy hệ thống có thể hoạt động thông qua một đường dẫn công khai trong môi trường thử nghiệm.
+Dự án đã được thử nghiệm với khả năng truy cập từ mạng Internet bên ngoài thông qua Cloudflare Quick Tunnel. Người dùng có thể tự đăng ký tài khoản bằng email, đăng nhập và thực hiện nghiệp vụ đặt phòng mà không cần tải mã nguồn hoặc cài đặt môi trường lập trình trên thiết bị của mình.
 
-Dự án là nền tảng để tiếp tục nghiên cứu, hoàn thiện và mở rộng các chức năng trong tương lai.
+Thông tin đặt phòng được xác nhận lưu trữ trong cơ sở dữ liệu MySQL, cho thấy hệ thống có thể tiếp nhận và xử lý yêu cầu xuyên suốt từ trình duyệt đến backend và database trong môi trường thử nghiệm.
+
+Dự án là cơ sở để vận dụng các kiến thức về lập trình Java, phát triển ứng dụng web, kết nối cơ sở dữ liệu và triển khai phần mềm, đồng thời có thể tiếp tục được hoàn thiện và mở rộng trong tương lai.
